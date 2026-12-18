@@ -14,7 +14,16 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const timestamp = Date.now();\r\n\r\nconst email = `test_${timestamp}@example.com`;\r\n\r\npm.environment.set(\"email\", email);\r\n\r\nconsole.log(\"Generated email:\", email);"
+              "const timestamp = Date.now();",
+              "",
+              "const email = `test_${timestamp}@example.com`;",
+              "const password = \"Password123!\";",
+              "",
+              "pm.environment.set(\"email\", email);",
+              "pm.environment.set(\"password\", password);",
+              "",
+              "console.log(\"Generated email:\", email);",
+              "console.log(\"Password saved in environment\");"
             ]
           }
         },
@@ -23,7 +32,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const response = pm.response.json();\r\n\r\npm.test(\"Registration returns 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.environment.set(\"api_key\", response.api_key);\r\npm.environment.set(\"user_id\", response.user_id);\r\npm.environment.set(\"username\", response.username);\r\n\r\nconsole.log(\"API Key saved\");\r\nconsole.log(\"User ID:\", response.user_id);\r\nconsole.log(\"Username:\", response.username);"
+              "pm.test(\"Registration returns 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "",
+              "    if (response.api_key && response.user_id && response.username) {",
+              "        pm.environment.set(\"api_key\", response.api_key);",
+              "        pm.environment.set(\"user_id\", response.user_id);",
+              "        pm.environment.set(\"username\", response.username);",
+              "",
+              "        console.log(\"API Key saved\");",
+              "        console.log(\"User ID:\", response.user_id);",
+              "        console.log(\"Username:\", response.username);",
+              "    } else {",
+              "        console.error(\"Registration response is missing required user data.\");",
+              "    }",
+              "}"
             ]
           }
         }
@@ -33,7 +60,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"first_name\": \"Test\",\r\n    \"last_name\": \"User\",\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"Password123!\"\r\n}",
+          "raw": "{\r\n    \"first_name\": \"Test\",\r\n    \"last_name\": \"User\",\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -61,7 +88,27 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const response = pm.response.json();\r\n\r\npm.test(\"Login returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.environment.set(\"token\", response.token);\r\npm.environment.set(\"user_id\", response.user.id);\r\npm.environment.set(\"username\", response.user.username);\r\n\r\nconsole.log(\"JWT Token saved\");\r\nconsole.log(\"User ID:\", response.user.id);\r\nconsole.log(\"Username:\", response.user.username);"
+              "pm.test(\"Login returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "",
+              "    if (response.token && response.user) {",
+              "        pm.environment.set(\"token\", response.token);",
+              "        pm.environment.set(\"user_id\", response.user.id);",
+              "        pm.environment.set(\"username\", response.user.username);",
+              "        pm.environment.set(\"email\", response.user.email);",
+              "",
+              "        console.log(\"JWT Token saved\");",
+              "        console.log(\"User ID:\", response.user.id);",
+              "        console.log(\"Username:\", response.user.username);",
+              "        console.log(\"Email:\", response.user.email);",
+              "    } else {",
+              "        console.error(\"Login response is missing token or user data.\");",
+              "    }",
+              "}"
             ]
           }
         }
@@ -71,7 +118,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"Password123!\"\r\n}",
+          "raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -99,7 +146,24 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "\nconst response = pm.response.json();\n\npm.test(\"Update Profile returns 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Profile update is successful\", function () {\n    pm.expect(response.status).to.eql(\"success\");\n});\n\npm.test(\"Success message is returned\", function () {\n    pm.expect(response.message).to.be.a(\"string\");\n    pm.expect(response.message).to.not.be.empty;\n});\n\nconsole.log(\"Update Profile response:\", response);\n"
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Update Profile returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Profile update is successful\", function () {",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"Success message is returned\", function () {",
+              "    pm.expect(response.message).to.be.a(\"string\");",
+              "    pm.expect(response.message).to.not.be.empty;",
+              "});",
+              "",
+              "console.log(\"Update Profile response:\", response);",
+              ""
             ]
           }
         }
@@ -109,12 +173,12 @@
         "header": [
           {
             "key": "Authorization",
-            "value": "\t{{api_key}}"
+            "value": "{{api_key}}"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "\r\n{\r\n    \"user_id\": \"{{user_id}}\",\r\n    \"first_name\": \"NumeNou2\",\r\n    \"last_name\": \"PrenumeNou\",\r\n    \"email\": \"{{email}}\",\r\n    \"profile_pic\": \"default_profile_pic.png\"\r\n}\r\n",
+          "raw": "{\r\n    \"user_id\": \"{{user_id}}\",\r\n    \"first_name\": \"{{newFirstName}}\",\r\n    \"last_name\": \"PrenumeNou\",\r\n    \"email\": \"{{email}}\",\r\n    \"profile_pic\": \"default_profile_pic.png\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -142,7 +206,41 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "\nconst response = pm.response.json();\n\npm.test(\"Profile returns 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Profile retrieval is successful\", function () {\n    pm.expect(response.status).to.eql(\"success\");\n});\n\npm.test(\"User ID is correct\", function () {\n    pm.expect(String(response.user.id)).to.eql(\n        String(pm.environment.get(\"user_id\"))\n    );\n});\n\npm.test(\"Username is correct\", function () {\n    pm.expect(response.user.username).to.eql(\n        pm.environment.get(\"username\")\n    );\n});\n\npm.test(\"Email is returned\", function () {\n    pm.expect(response.user.email).to.eql(\n        pm.environment.get(\"email\")\n    );\n});\n\npm.test(\"Updated first name is correct\", function () {\n    pm.expect(response.user.first_name).to.eql(\"NumeNou2\");\n});\n"
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Profile returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Profile retrieval is successful\", function () {",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"User ID is correct\", function () {",
+              "    pm.expect(String(response.user.id)).to.eql(",
+              "        String(pm.environment.get(\"user_id\"))",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Username is correct\", function () {",
+              "    pm.expect(response.user.username).to.eql(",
+              "        pm.environment.get(\"username\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Email matches generated email\", function () {",
+              "    pm.expect(response.user.email).to.eql(",
+              "        pm.environment.get(\"email\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Updated first name is correct\", function () {",
+              "    pm.expect(response.user.first_name).to.eql(",
+              "        pm.environment.get(\"newFirstName\")",
+              "    );",
+              "});",
+              ""
             ]
           }
         }
@@ -182,7 +280,21 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "\r\nconst response = pm.response.json();\r\n\r\npm.test(\"Delete Profile returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Profile deletion is successful\", function () {\r\n    pm.expect(response.status).to.eql(\"success\");\r\n});\r\n\r\npm.test(\"Success message is returned\", function () {\r\n    pm.expect(response.message).to.eql(\"User profile deleted successfully.\");\r\n});\r\n"
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Delete Profile returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Profile deletion is successful\", function () {",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"Success message is returned\", function () {",
+              "    pm.expect(response.message).to.eql(\"User profile deleted successfully.\");",
+              "});",
+              ""
             ]
           }
         }
@@ -196,19 +308,13 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/user/delete_profile.php?user_id={{user_id}}",
+          "raw": "{{baseUrl}}/user/delete_profile.php",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "user",
             "delete_profile.php"
-          ],
-          "query": [
-            {
-              "key": "user_id",
-              "value": "{{user_id}}"
-            }
           ]
         }
       },
